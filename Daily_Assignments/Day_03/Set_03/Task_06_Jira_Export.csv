@@ -1,0 +1,115 @@
+"Jira key","Type","Summary","Parent epic","Status","Priority","Story points","Description"
+"HAP-1","Epic","Booking","","To Do","Medium","","Search doctors, check available time slots and make a booking."
+"HAP-2","Epic","Rescheduling and Cancellation","","To Do","Medium","","Change or cancel upcoming appointments and check updated details."
+"HAP-3","Epic","Reminders","","To Do","Medium","","Notify patients about upcoming appointments and changes."
+"HAP-4","Epic","Doctor Schedule Management","","To Do","Medium","","Allow hospital staff to maintain doctor availability and block unavailable slots."
+"HAP-5","Story","US11 - Set doctor availability","Doctor Schedule Management","To Do","High","5","As a schedule coordinator, I want to add working dates and time slots for a doctor, so that patients can book only during working hours.
+
+Acceptance criteria:
+
+Given I have schedule access, when I save valid future non-overlapping time slots, then they appear in the doctor's availability.
+
+Business value: 5/5. Estimated effort: 5 story points."
+"HAP-6","Story","US01 - Search doctors","Booking","To Do","High","3","As a patient, I want to search for doctors by name or speciality, so that I can find the right doctor.
+
+Acceptance criteria:
+
+Given doctors are listed, when I search by name or speciality, then only matching doctors are shown.
+
+Business value: 5/5. Estimated effort: 3 story points."
+"HAP-7","Story","US02 - View available slots","Booking","To Do","High","5","As a patient, I want to see a doctor's available dates and time slots, so that I can choose a suitable time.
+
+Acceptance criteria:
+
+Given a doctor has open and booked slots, when I view the schedule for a date, then only open future slots can be selected.
+
+Business value: 5/5. Estimated effort: 5 story points."
+"HAP-8","Story","US03 - Book an appointment","Booking","To Do","High","8","As a patient, I want to book one available slot for a selected doctor, so that I can arrange my hospital visit.
+
+Acceptance criteria:
+
+Given I have selected an open future slot, when I confirm the booking, then one appointment is created and the slot becomes unavailable.
+
+Given another patient has already booked the selected slot, when I try to confirm, then the app shows 'Slot already taken', creates no extra appointment, and lets me choose another slot.
+
+Business value: 5/5. Estimated effort: 8 story points."
+"HAP-9","Story","US04 - View booking confirmation","Booking","To Do","High","2","As a patient, I want to see my appointment reference, doctor, date and time, so that I can verify my booking.
+
+Acceptance criteria:
+
+Given my appointment exists, when I open its confirmation, then I see the appointment reference, doctor, date and time.
+
+Business value: 5/5. Estimated effort: 2 story points."
+"HAP-10","Story","US06 - Cancel an appointment","Rescheduling and Cancellation","To Do","High","3","As a patient, I want to cancel an upcoming appointment from my account, so that the slot can be used by another patient.
+
+Acceptance criteria:
+
+Given I have an upcoming confirmed appointment, when I confirm cancellation, then its status is Cancelled and its slot is available again.
+
+Given my appointment is already cancelled, when I try to cancel it again, then the app shows that it is already cancelled and does not change any other booking.
+
+Business value: 5/5. Estimated effort: 3 story points."
+"HAP-11","Story","US05 - Reschedule an appointment","Rescheduling and Cancellation","To Do","High","5","As a patient, I want to move my upcoming appointment to another available slot, so that I can attend at a more convenient time.
+
+Acceptance criteria:
+
+Given I have an upcoming booked appointment and an open replacement slot, when I confirm rescheduling, then the new slot is reserved and the old slot is released. If the replacement is taken, the original booking stays unchanged.
+
+Business value: 4/5. Estimated effort: 5 story points."
+"HAP-12","Story","US12 - Block unavailable time slots","Doctor Schedule Management","To Do","High","5","As a schedule coordinator, I want to block unbooked future slots when a doctor is unavailable, so that patients cannot book those times.
+
+Acceptance criteria:
+
+Given an unbooked future slot exists, when I block it, then patients cannot select it. Already booked slots are not silently cancelled.
+
+Business value: 4/5. Estimated effort: 5 story points."
+"HAP-13","Story","US07 - View updated appointment details","Rescheduling and Cancellation","To Do","Medium","2","As a patient, I want to see the latest date, time and status of my appointment, so that I can check whether a change or cancellation worked.
+
+Acceptance criteria:
+
+Given my appointment was rescheduled or cancelled, when I open it, then the current date, time and status match the saved appointment.
+
+Business value: 4/5. Estimated effort: 2 story points."
+"HAP-14","Story","US09 - Receive appointment change notifications","Reminders","To Do","Medium","3","As a patient, I want to receive a notification when my appointment is rescheduled or cancelled, so that I know about the change.
+
+Acceptance criteria:
+
+Given notifications are enabled, when an appointment is rescheduled or cancelled, then a notification containing the new details or cancellation status is sent once.
+
+Business value: 4/5. Estimated effort: 3 story points."
+"HAP-15","Story","US08 - Receive appointment reminders","Reminders","To Do","Medium","5","As a patient, I want to receive a reminder before my upcoming appointment, so that I do not forget the visit.
+
+Acceptance criteria:
+
+Given a confirmed appointment has reminders enabled, when the scheduled reminder time arrives, then one reminder is sent; cancelled appointments receive no reminder.
+
+Business value: 4/5. Estimated effort: 5 story points."
+"HAP-16","Story","US10 - Set reminder preferences","Reminders","To Do","Low","3","As a patient, I want to turn appointment reminders on or off, so that I can control the notifications I receive.
+
+Acceptance criteria:
+
+Given I have a reminder setting, when I change and save it, then the selected preference persists and future reminders follow it.
+
+Business value: 2/5. Estimated effort: 3 story points."
+"HAP-17","Task","Definition of Ready and Definition of Done","","To Do","Medium","","## Definition of Ready
+
+* The story has a clear user and a useful outcome.
+* The Product Owner has agreed on the scope and priority.
+* Acceptance criteria are written and can be tested.
+* Dependencies and hospital booking rules are understood.
+* The team has estimated the story in story points.
+* The story is small enough to finish within one sprint.
+* Test data and required access are available.
+
+## Definition of Done
+
+* All acceptance criteria pass, including failure cases.
+* Code is reviewed and merged into the shared branch.
+* Unit and integration tests pass.
+* Appointment data and access controls are checked.
+* No critical or high-priority defects remain open.
+* The feature is tested on a supported mobile device.
+* The increment is demonstrated and relevant documentation is updated.
+
+"
+

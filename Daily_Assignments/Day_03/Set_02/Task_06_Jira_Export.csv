@@ -1,0 +1,103 @@
+"Issue key","Issue type","Summary","Epic","Parent","Status","Priority","Story points","Description","URL"
+"ICP-1","Epic","Claim Registration","","","To Do","Medium","","Customer-facing features for claim registration.","https://vishrudh954.atlassian.net/browse/ICP-1"
+"ICP-2","Task","Definition of Done","","","To Do","Medium","","* Acceptance criteria are met and demonstrated.
+* Code is reviewed, integrated and passes automated tests.
+* Validation, access control and privacy checks pass.
+* No unresolved critical or high-severity defects.
+* Relevant documentation is updated and the increment is usable in the test environment.
+
+","https://vishrudh954.atlassian.net/browse/ICP-2"
+"ICP-3","Epic","Claim Tracking","","","To Do","Medium","","Customer-facing features for claim tracking.","https://vishrudh954.atlassian.net/browse/ICP-3"
+"ICP-4","Epic","Settlement Notifications","","","To Do","Medium","","Customer-facing features for settlement notifications.","https://vishrudh954.atlassian.net/browse/ICP-4"
+"ICP-5","Epic","Document Upload","","","To Do","Medium","","Customer-facing features for document upload.","https://vishrudh954.atlassian.net/browse/ICP-5"
+"ICP-6","Story","US01 - Select an insurance policy","Claim Registration","ICP-1","To Do","High","3","As a policyholder, I want to select my eligible policy, so that the claim is linked to the correct policy.
+
+Estimation: 3 points. Policy lookup and eligibility check.
+
+Scenario: Eligible policy  
+Given I am signed in and have a policy eligible for the incident  
+When I select the policy and continue  
+Then the selected policy is saved against my draft claim.
+
+Scenario: No eligible policy  
+Given I have no eligible policy for the incident  
+When I try to continue  
+Then the portal explains that no eligible policy is available and does not allow registration to proceed.","https://vishrudh954.atlassian.net/browse/ICP-6"
+"ICP-7","Story","US03 - Review and submit a claim","Claim Registration","ICP-1","To Do","High","5","As a policyholder, I want to review and submit my completed claim, so that the insurer can start processing it.
+
+Estimation: 5 points. Review, validation and duplicate submission protection.  
+Dependencies: US01, US02.
+
+Scenario: Successful submission  
+Given my draft has an eligible policy and valid incident details  
+When I review the information and select Submit  
+Then one claim is created with Submitted status.
+
+Scenario: Duplicate submission  
+Given my draft has already been submitted  
+When I click Submit again  
+Then the existing claim is retained and no duplicate claim is created.","https://vishrudh954.atlassian.net/browse/ICP-7"
+"ICP-8","Story","US02 - Enter incident details","Claim Registration","ICP-1","To Do","High","5","As a policyholder, I want to enter and save the incident date, type and description, so that I can record what happened.
+
+Estimation: 5 points. Form checks and saving the draft.  
+Dependencies: US01.
+
+Scenario: Valid incident details  
+Given I have selected an eligible policy  
+When I enter a valid incident date, type and description and save  
+Then the details are saved in my draft.
+
+Scenario: Validation failure  
+Given I have selected an eligible policy  
+When I enter a future incident date or leave the description empty and try to save  
+Then an error is shown beside the invalid field and the invalid data is not saved.","https://vishrudh954.atlassian.net/browse/ICP-8"
+"ICP-9","Story","US04 - Receive a claim reference number","Claim Registration","ICP-1","To Do","High","2","As a policyholder, I want to see the reference number after submitting, so that I can refer to the claim later.
+
+Estimation: 2 points. Display the existing claim reference.  
+Dependencies: US03.
+
+Scenario: Reference displayed  
+Given my claim was successfully submitted  
+When I open the confirmation page  
+Then the unique reference of that claim is displayed.
+
+Scenario: Submission failed  
+Given the claim submission did not complete  
+When I view the submission response  
+Then no new reference is displayed and I am told the claim was not submitted.","https://vishrudh954.atlassian.net/browse/ICP-9"
+"ICP-10","Story","US06 - View uploaded documents","Document Upload","ICP-5","To Do","Medium","2","As a policyholder, I want to view the names and status of my uploaded documents, so that I know what I have already submitted.
+
+Estimation: 2 points. Display the document list.  
+Dependencies: US05.","https://vishrudh954.atlassian.net/browse/ICP-10"
+"ICP-11","Story","US07 - Replace rejected documents","Document Upload","ICP-5","To Do","Medium","5","As a policyholder, I want to upload a replacement for a rejected document, so that I can correct problems without starting a new claim.
+
+Estimation: 5 points. Replacement and review status changes.  
+Dependencies: US05.","https://vishrudh954.atlassian.net/browse/ICP-11"
+"ICP-12","Story","US05 - Upload supporting documents","Document Upload","ICP-5","To Do","High","8","As a policyholder, I want to upload a supporting PDF or image to my claim, so that the insurer can verify my claim.
+
+Estimation: 8 points. File validation, private storage and upload failure handling.  
+Dependencies: US03.","https://vishrudh954.atlassian.net/browse/ICP-12"
+"ICP-13","Story","US10 - View additional information requests","Claim Tracking","ICP-3","To Do","Medium","3","As a policyholder, I want to see requests from the claim handler, so that I know what information is missing.
+
+Estimation: 3 points. Retrieve and display requests.  
+Dependencies: US08.","https://vishrudh954.atlassian.net/browse/ICP-13"
+"ICP-14","Story","US08 - View submitted claims","Claim Tracking","ICP-3","To Do","High","3","As a policyholder, I want to see a list of my submitted claims, so that I can find a claim easily.
+
+Estimation: 3 points. Retrieve the customer’s claims.  
+Dependencies: US03.","https://vishrudh954.atlassian.net/browse/ICP-14"
+"ICP-15","Story","US09 - Check current claim status","Claim Tracking","ICP-3","To Do","High","3","As a policyholder, I want to see the current stage of a claim, so that I know whether it is being reviewed or settled.
+
+Estimation: 3 points. Read the current claim status.  
+Dependencies: US08.","https://vishrudh954.atlassian.net/browse/ICP-15"
+"ICP-16","Story","US13 - Receive payment confirmation","Settlement Notifications","ICP-4","To Do","Medium","5","As a policyholder, I want to receive an in-portal confirmation when payment is recorded, so that I know the settlement has been paid.
+
+Estimation: 5 points. Payment event and duplicate notification checks.  
+Dependencies: US03.","https://vishrudh954.atlassian.net/browse/ICP-16"
+"ICP-17","Story","US12 - View approved settlement amount","Settlement Notifications","ICP-4","To Do","High","2","As a policyholder, I want to see the approved amount for my settled claim, so that I know how much I will receive.
+
+Estimation: 2 points. Display the approved amount.  
+Dependencies: US03.","https://vishrudh954.atlassian.net/browse/ICP-17"
+"ICP-18","Story","US11 - Receive claim decision notifications","Settlement Notifications","ICP-4","To Do","Medium","5","As a policyholder, I want to receive an in-portal notification when a decision is made, so that I do not miss the claim result.
+
+Estimation: 5 points. Decision event and notification delivery.  
+Dependencies: US03.","https://vishrudh954.atlassian.net/browse/ICP-18"

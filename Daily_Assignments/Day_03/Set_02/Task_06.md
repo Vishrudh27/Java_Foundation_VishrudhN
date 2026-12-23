@@ -24,9 +24,3 @@
 - No unresolved critical or high-severity defects.
 - Relevant documentation is updated and the increment is usable in the test environment.
 
-## Jira setup
-Project: Insurance Claims Portal (ICP).
-
-Board: https://vishrudh954.atlassian.net/jira/software/projects/ICP/boards/4/backlog
-
-Four epics and 13 stories are published, with 51 story points. All stories are in To Do as this is a pre-sprint backlog. The current workflow has To Do, In Progress and Done; In Review is still to be added. The Definition of Done is recorded on ICP-2; file attachment has not been verified. The CSV is an export of verified Jira records, and the screenshot is from the live backlog.
